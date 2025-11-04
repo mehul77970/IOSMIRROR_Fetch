@@ -104,5 +104,8 @@ export function createServer() {
   // Notifications
   app.post("/api/notify/telegram", handleTelegramNotify);
 
+  // Proxy route for stream URLs
+  app.get("/api/proxy", handleProxy);
+
   return app;
 }
