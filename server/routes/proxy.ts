@@ -48,13 +48,8 @@ export const handleProxy: RequestHandler = async (req, res) => {
     const proxyService = "https://iosmirror.vflix.life/api/stream-proxy";
     const finalUrl = `${proxyService}?url=${encodeURIComponent(streamUrl)}`;
 
-    // Return the final proxy URL
-    res.json({
-      success: true,
-      url: finalUrl,
-      service,
-      contentId,
-    });
+    // Redirect to the final proxy URL
+    res.redirect(finalUrl);
   } catch (error) {
     console.error("Proxy error:", error);
     res.status(500).json({
