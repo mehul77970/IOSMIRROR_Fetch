@@ -38,6 +38,7 @@ import {
   handlePrimeSearch,
 } from "./routes/search";
 import { handleTelegramNotify } from "./routes/telegram";
+import { handleProxy } from "./routes/proxy";
 
 export function createServer() {
   const app = express();
